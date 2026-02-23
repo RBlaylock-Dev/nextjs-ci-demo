@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js CI Demo
+
+![CI](https://github.com/RBlaylock-Dev/nextjs-ci-demo/actions/workflows/ci.yml/badge.svg)
+
+A Next.js TypeScript project with automated CI/CD using GitHub Actions. Features a component library with full test coverage and linting.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **Testing:** Vitest + React Testing Library
+- **Linting:** ESLint with Next.js core-web-vitals and TypeScript rules
+- **CI/CD:** GitHub Actions
+
+## Project Structure
+
+```
+/app                  → Next.js pages (App Router)
+/components
+  /ui
+    Button.tsx        → Reusable Button component
+    Button.test.tsx   → Button component tests
+  /layout             → Layout components
+/lib
+  utils.ts            → Utility functions
+  utils.test.ts       → Utility function tests
+/.github
+  /workflows
+    ci.yml            → CI workflow
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20+
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/RBlaylock-Dev/nextjs-ci-demo.git
+cd nextjs-ci-demo
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Run Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test
+```
 
-## Learn More
+### Run Linting
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## CI Pipeline
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The GitHub Actions CI workflow (`.github/workflows/ci.yml`) runs automatically on every **push** and **pull request**. It performs the following steps:
 
-## Deploy on Vercel
+1. **Checkout** - Clones the repository
+2. **Setup Node.js** - Installs Node.js 20 with npm caching
+3. **Install dependencies** - Runs `npm ci` for a clean install
+4. **Lint** - Runs ESLint to catch code quality issues
+5. **Test** - Runs Vitest to execute all unit tests
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A green checkmark indicates all checks passed. A red X means something failed — click into the Actions tab for details.
